@@ -20,6 +20,10 @@ class SignatureTests(unittest.TestCase):
     def test_zip_container_extensions(self):
         self.assertEqual(inspect_bytes("book.xlsx", b"PK\x03\x04")["status"], "match")
 
+    def test_empty_zip_signature(self):
+        self.assertEqual(inspect_bytes("empty.zip", b"PK\x05\x06" + bytes(18))["status"], "match")
+        self.assertEqual(inspect_bytes("empty.txt", b"PK\x05\x06" + bytes(18))["status"], "mismatch")
+
     def test_gzip(self):
         self.assertEqual(inspect_bytes("archive.gz", b"\x1f\x8bdata")["detected"], "Gzip archive")
 

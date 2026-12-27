@@ -14,6 +14,7 @@ _SIGNATURES: tuple[tuple[bytes, str, tuple[str, ...]], ...] = (
     (b"GIF89a", "GIF image", (".gif",)),
     (b"%PDF-", "PDF document", (".pdf",)),
     (b"PK\x03\x04", "ZIP archive", (".zip", ".docx", ".xlsx", ".pptx", ".jar", ".apk")),
+    (b"PK\x05\x06", "ZIP archive", (".zip", ".docx", ".xlsx", ".pptx", ".jar", ".apk")),
     (b"\x1f\x8b", "Gzip archive", (".gz", ".tgz")),
     (b"BZh", "Bzip2 archive", (".bz2",)),
     (b"\xfd7zXZ\x00", "XZ archive", (".xz",)),
